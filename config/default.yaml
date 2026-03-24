@@ -1,0 +1,102 @@
+exchange:
+  name: binance
+  symbol: BTCUSDT
+  base_asset: BTC
+  quote_asset: USDT
+  testnet: true
+  testnet_ws_url: "wss://testnet.binance.vision/ws"
+  testnet_rest_url: "https://testnet.binance.vision"
+  prod_ws_url: "wss://stream.binance.com:9443/ws"
+  prod_rest_url: "https://api.binance.com"
+  recv_window: 5000
+
+market_data:
+  stale_threshold_ms: 3000
+  book_ticker_stream: true
+  agg_trade_stream: true
+  reconnect_delay_s: 1.0
+  max_reconnect_delay_s: 30.0
+  reconnect_backoff_factor: 2.0
+
+features:
+  momentum_window_s: 10
+  imbalance_window_s: 5
+  volatility_window_s: 30
+  burst_window_s: 3
+  burst_threshold: 2.5
+
+strategy:
+  mode: "long_only"
+  spread_threshold_bps: 3.0
+  momentum_threshold: 0.0001
+  imbalance_threshold: 0.55
+  confidence_threshold: 0.5
+  min_signal_hold_ms: 500
+  max_signal_age_ms: 2000
+
+sizing:
+  risk_per_trade_pct: 0.5
+  max_notional_usd: 500.0
+  max_btc_exposure: 0.01
+  max_capital_pct: 10.0
+  spread_penalty_start_bps: 2.0
+  spread_penalty_max_bps: 5.0
+  volatility_penalty_start: 0.001
+  volatility_penalty_max: 0.005
+  loss_streak_decay: 0.85
+  max_loss_streak_decay: 0.4
+  win_streak_cap: 1.0
+
+risk:
+  max_daily_loss_usd: 50.0
+  max_daily_loss_pct: 2.0
+  max_consecutive_losses: 5
+  cooldown_after_loss_s: 30
+  cooldown_after_exit_s: 5
+  max_api_failures: 3
+  api_failure_halt_s: 60
+  desync_halt_s: 120
+
+execution:
+  entry_order_type: "limit"
+  exit_order_type: "limit"
+  emergency_exit_type: "market"
+  entry_timeout_s: 10
+  exit_timeout_s: 15
+  slippage_tolerance_bps: 5.0
+  price_offset_bps: 1.0
+
+profit_protection:
+  breakeven_trigger_pct: 0.15
+  breakeven_offset_pct: 0.02
+  lock_step1_trigger_pct: 0.3
+  lock_step1_floor_pct: 0.15
+  lock_step2_trigger_pct: 0.6
+  lock_step2_floor_pct: 0.35
+  spread_exit_threshold_bps: 8.0
+
+loss_defense:
+  hard_stop_pct: 0.5
+  adverse_early_exit_pct: 0.25
+  adverse_early_exit_time_s: 5
+  max_hold_time_s: 120
+  stale_data_exit: true
+  slippage_anomaly_threshold_bps: 10.0
+
+storage:
+  db_path: "data/scalper.db"
+  snapshot_interval_s: 1.0
+  heartbeat_interval_s: 5.0
+
+coach:
+  enabled: false
+  min_trades_for_analysis: 30
+  lookback_sessions: 10
+  max_param_change_pct: 20.0
+  require_replay_validation: true
+
+deployment:
+  mode: "shadow"  # shadow | testnet | live
+  log_level: "INFO"
+  log_file: "logs/scalper.log"
+  metrics_port: 8080
